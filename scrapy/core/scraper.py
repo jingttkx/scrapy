@@ -329,7 +329,10 @@ class Scraper:
                         *logformatter_adapter(logkws),
                         extra={"spider": spider},
                     )
-
+        # trigger request_dropped signal
+        else:
+            self.signals.send_catch_log_deferred(signal=signals.request_ignored, request=request,
+                                                                spider=spider)
         if spider_failure is not download_failure:
             return spider_failure
         return None
