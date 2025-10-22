@@ -133,7 +133,8 @@ class Crawler:
         return self.spidercls.from_crawler(self, *args, **kwargs)
 
     def _create_engine(self):
-        return ExecutionEngine(self, lambda _: self.stop())
+        execution_engine_class: type[ExecutionEngine] = load_object(self.settings.get("EXECUTION_ENGINE", "scrapy.core.engine.ExecutionEngine"))
+        return execution_engine_class(self, lambda _: self.stop())
 
     @defer.inlineCallbacks
     def stop(self):

@@ -34,3 +34,4 @@ request_received = request_scheduled
 
 # IgnoreRequest
 request_ignored = object()
+request_left_downloader_middleware = object()
