@@ -185,6 +185,7 @@ class ExecutionEngine:
 
         request = self.slot.scheduler.next_request()
         if request is None:
+            self.signals.send_catch_log(signals.scheduler_empty)
             return None
 
         d = self._download(request, self.spider)
