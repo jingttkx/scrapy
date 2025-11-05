@@ -1,3 +1,4 @@
+from __future__ import annotations
 import logging
 
 from twisted.internet import task
@@ -56,3 +57,25 @@ class LogStats:
     def spider_closed(self, spider, reason):
         if self.task and self.task.running:
             self.task.stop()
+        rpm_final, ipm_final = self.calculate_final_stats(spider)
+        self.stats.set_value("responses_per_minute", rpm_final)
+        self.stats.set_value("items_per_minute", ipm_final)
+
+    def calculate_final_stats(
+        self, spider
+    ) -> tuple[None, None] | tuple[float, float]:
+        start_time = self.stats.get_value("start_time")
+        finish_time = self.stats.get_value("finish_time")
+
+        if not start_time or not finish_time:
+            return None, None
+
+        mins_elapsed = (finish_time - start_time).seconds / 60
+
+        if mins_elapsed == 0:
+            return None, None
+
+        items = self.stats.get_value("item_scraped_count", 0)
+        pages = self.stats.get_value("response_received_count", 0)
+
+        return (pages / mins_elapsed), (items / mins_elapsed)

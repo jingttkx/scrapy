@@ -36,3 +36,4 @@ request_received = request_scheduled
 request_ignored = object()
 request_left_downloader_middleware = object()
 scheduler_empty = object()
+start_requests_finished = object()
