@@ -52,7 +52,7 @@ else:
 
 
 setup(
-    name="Scrapy",
+    name="Aminer-Scrapy",
     version=version,
     url="https://scrapy.org",
     project_urls={
